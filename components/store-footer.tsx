@@ -8,11 +8,11 @@ export function StoreFooter() {
       <div className="shell footer-main">
         <div className="footer-brand-block">
           <Link href="/" className="brand brand-footer" aria-label="Spicy — на головну">
-            <img
-              className="brand-logo"
-              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dzG5MBBTnme6p4lBSBTxTextNKpMdv.png"
-              alt=""
-            />
+            <span className="brand-mark" aria-hidden="true">
+              <span className="brand-leaf" />
+              <span className="brand-capsule"><span className="brand-plus" /></span>
+            </span>
+            <span className="brand-name">Spicy</span>
           </Link>
           <p>Аптека турботи. Допомагаємо знаходити потрібне для здоров’я просто й без зайвого.</p>
           <span className="footer-note">Інформація на сайті має ознайомчий характер.</span>

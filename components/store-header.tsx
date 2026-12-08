@@ -31,11 +31,11 @@ export function StoreHeader() {
       </div>
       <div className="shell header-main">
         <Link href="/" className="brand" aria-label="Spicy — на головну">
-          <img
-            className="brand-logo"
-            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dzG5MBBTnme6p4lBSBTxTextNKpMdv.png"
-            alt=""
-          />
+          <span className="brand-mark" aria-hidden="true">
+            <span className="brand-leaf" />
+            <span className="brand-capsule"><span className="brand-plus" /></span>
+          </span>
+          <span className="brand-name">Spicy</span>
         </Link>
         <form className="header-search" action="/catalog" role="search">
           <label htmlFor="site-search" className="sr-only">Знайти товар</label>
