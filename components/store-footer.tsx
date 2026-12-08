@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowUpRight, MapPin, Phone } from 'lucide-react'
+import { categories, slugify } from '@/lib/products'
 
 export function StoreFooter() {
   return (
@@ -16,14 +17,15 @@ export function StoreFooter() {
         <div className="footer-column">
           <h2>Покупцям</h2>
           <Link href="/catalog">Каталог товарів</Link>
-          <Link href="/checkout">Доставка й оплата</Link>
-          <Link href="/checkout">Повернення</Link>
+          <Link href="/info/delivery-payment">Оплата та доставка</Link>
+          <Link href="/info/returns">Повернення та обмін</Link>
+          <Link href="/info/about">Про магазин</Link>
+          <Link href="/info/contacts">Контакти</Link>
+          <Link href="/login">Особистий кабінет</Link>
         </div>
         <div className="footer-column">
           <h2>Категорії</h2>
-          <Link href="/catalog?category=Вітаміни%20та%20добавки">Вітаміни та добавки</Link>
-          <Link href="/catalog?category=Медична%20техніка">Медична техніка</Link>
-          <Link href="/catalog?category=Жіноче%20здоров’я">Жіноче здоров’я</Link>
+          {categories.map((category) => <Link key={category} href={`/category/${slugify(category)}`}>{category}</Link>)}
         </div>
         <div className="footer-contact">
           <h2>На зв’язку</h2>

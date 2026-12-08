@@ -31,7 +31,7 @@ export function ProductCard({ product }: { product: Product }) {
             <span className="product-price">{formatPrice(product.price)}</span>
             {product.oldPrice && <span className="product-old-price">{formatPrice(product.oldPrice)}</span>}
           </div>
-          <button className="add-to-cart-icon" type="button" onClick={() => addToCart(product.id)} aria-label={`Додати ${product.name} у кошик`}><ShoppingBag aria-hidden="true" /></button>
+          <button className="add-to-cart-icon" type="button" onClick={(event) => addToCart(product.id, undefined, 1, event.currentTarget)} aria-label={`Додати ${product.name} у кошик`}><ShoppingBag aria-hidden="true" /></button>
         </div>
       </div>
     </article>
