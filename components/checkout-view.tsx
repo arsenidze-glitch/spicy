@@ -1,0 +1,46 @@
+'use client'
+
+import Image from 'next/image'
+import Link from 'next/link'
+import { useState, type FormEvent } from 'react'
+import { ArrowLeft, ArrowRight, Check, CreditCard, MapPin, Minus, PackageCheck, Plus, ShieldCheck, Trash2, Truck } from 'lucide-react'
+import { formatPrice } from '@/lib/products'
+import { useStore } from '@/components/store-provider'
+
+export function CheckoutView() {
+  const { entries, subtotal, updateQuantity, removeFromCart, clearCart } = useStore()
+  const [delivery, setDelivery] = useState('branch')
+  const [payment, setPayment] = useState('upon-receipt')
+  const [ordered, setOrdered] = useState(false)
+
+  function submitOrder(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setOrdered(true)
+    clearCart()
+  }
+
+  if (ordered) {
+    return <main className="checkout-page shell"><section className="order-success" aria-live="polite"><span className="success-icon"><Check aria-hidden="true" /></span><span className="eyebrow">Демонстраційне оформлення</span><h1>Дякуємо за турботу про себе.</h1><p>Це інтерактивний макет: замовлення не було надіслано, а введені дані не зберігалися.</p><Link href="/catalog" className="button-primary">Повернутися до каталогу <ArrowRight aria-hidden="true" /></Link></section></main>
+  }
+
+  return (
+    <main className="checkout-page shell">
+      <div className="breadcrumbs"><Link href="/">Головна</Link><span>/</span><span>Кошик і оформлення</span></div>
+      <div className="checkout-heading"><div><span className="eyebrow">Уже майже готово</span><h1>Кошик <span>&</span> замовлення</h1><p>Перевірте товари та залиште дані для доставки.</p></div><div className="checkout-step"><span className="step-current">01</span><span>Кошик</span><i /><span>02</span><span>Доставка</span><i /><span>03</span><span>Готово</span></div></div>
+      {entries.length === 0 ? <section className="empty-cart"><span className="empty-cart-mark"><PackageCheck aria-hidden="true" /></span><span className="eyebrow">Поки що порожньо</span><h2>У кошику ще немає товарів.</h2><p>Поверніться до каталогу — там є з чого почати.</p><Link href="/catalog" className="button-primary">До каталогу <ArrowRight aria-hidden="true" /></Link></section> : (
+        <form className="checkout-layout" onSubmit={submitOrder}>
+          <div className="checkout-form-column">
+            <section className="checkout-panel cart-panel"><div className="panel-heading"><div><span className="eyebrow">Ваш вибір</span><h2>Товари <span>{entries.reduce((total, item) => total + item.quantity, 0)}</span></h2></div><Link href="/catalog" className="text-link">Продовжити покупки <ArrowRight aria-hidden="true" /></Link></div>
+              <div className="cart-items">{entries.map((entry) => <article className="cart-item" key={`${entry.productId}-${entry.variantLabel}`}><Link href={`/product/${entry.product.slug}`} className="cart-item-image"><Image src={entry.product.image} alt={entry.product.imageAlt} fill sizes="100px" /></Link><div className="cart-item-details"><Link href={`/product/${entry.product.slug}`}><strong>{entry.product.name}</strong></Link><span>{entry.variantLabel}</span><button type="button" className="remove-item" onClick={() => removeFromCart(entry.productId, entry.variantLabel)}><Trash2 aria-hidden="true" /> Видалити</button></div><div className="cart-item-controls"><div className="quantity-stepper compact"><button type="button" onClick={() => updateQuantity(entry.productId, entry.variantLabel, entry.quantity - 1)} aria-label={`Зменшити кількість: ${entry.product.name}`}><Minus aria-hidden="true" /></button><span>{entry.quantity}</span><button type="button" onClick={() => updateQuantity(entry.productId, entry.variantLabel, entry.quantity + 1)} aria-label={`Збільшити кількість: ${entry.product.name}`}><Plus aria-hidden="true" /></button></div><strong>{formatPrice(entry.lineTotal)}</strong></div></article>)}</div>
+            </section>
+            <section className="checkout-panel"><div className="panel-heading"><div><span className="eyebrow">Контакт</span><h2>Хто отримує?</h2></div><span className="panel-step">01 / 03</span></div><div className="form-fields two-columns"><label className="form-field"><span>Ім’я та прізвище</span><input name="fullName" autoComplete="name" placeholder="Наприклад, Олена Коваль" required /></label><label className="form-field"><span>Номер телефону</span><input name="phone" type="tel" autoComplete="tel" placeholder="+380 00 000 00 00" pattern="[+0-9() -]{9,20}" required /></label><label className="form-field full-field"><span>Електронна пошта <small>необов’язково</small></span><input name="email" type="email" autoComplete="email" placeholder="name@example.com" /></label></div></section>
+            <section className="checkout-panel"><div className="panel-heading"><div><span className="eyebrow">Куди доставити</span><h2>Спосіб доставки</h2></div><span className="panel-step">02 / 03</span></div><div className="choice-list"><label className={`choice-card${delivery === 'branch' ? ' selected' : ''}`}><input type="radio" name="delivery" value="branch" checked={delivery === 'branch'} onChange={() => setDelivery('branch')} /><span className="choice-icon"><PackageCheck aria-hidden="true" /></span><span className="choice-copy"><strong>Нова пошта — у відділення</strong><small>Термін і вартість залежать від перевізника</small></span><span className="choice-check"><Check aria-hidden="true" /></span></label><label className={`choice-card${delivery === 'postomat' ? ' selected' : ''}`}><input type="radio" name="delivery" value="postomat" checked={delivery === 'postomat'} onChange={() => setDelivery('postomat')} /><span className="choice-icon"><MapPin aria-hidden="true" /></span><span className="choice-copy"><strong>Нова пошта — у поштомат</strong><small>Заберіть замовлення у зручний час</small></span><span className="choice-check"><Check aria-hidden="true" /></span></label><label className={`choice-card${delivery === 'courier' ? ' selected' : ''}`}><input type="radio" name="delivery" value="courier" checked={delivery === 'courier'} onChange={() => setDelivery('courier')} /><span className="choice-icon"><Truck aria-hidden="true" /></span><span className="choice-copy"><strong>Кур’єром за адресою</strong><small>Доставка до дверей</small></span><span className="choice-check"><Check aria-hidden="true" /></span></label></div><div className="form-fields two-columns delivery-fields"><label className="form-field"><span>Місто</span><input name="city" autoComplete="address-level2" placeholder="Ваше місто" required /></label><label className="form-field"><span>{delivery === 'courier' ? 'Вулиця, будинок, квартира' : 'Номер відділення / поштомата'}</span><input name="deliveryPoint" autoComplete="street-address" placeholder={delivery === 'courier' ? 'Вулиця та номер будинку' : 'Оберіть або введіть номер'} required /></label></div></section>
+            <section className="checkout-panel"><div className="panel-heading"><div><span className="eyebrow">Залишилося зовсім трохи</span><h2>Як оплатити?</h2></div><span className="panel-step">03 / 03</span></div><div className="choice-list payment-list"><label className={`choice-card${payment === 'upon-receipt' ? ' selected' : ''}`}><input type="radio" name="payment" value="upon-receipt" checked={payment === 'upon-receipt'} onChange={() => setPayment('upon-receipt')} /><span className="choice-icon"><CreditCard aria-hidden="true" /></span><span className="choice-copy"><strong>Післяплата</strong><small>Оплата під час отримання</small></span><span className="choice-check"><Check aria-hidden="true" /></span></label><label className={`choice-card${payment === 'online' ? ' selected' : ''}`}><input type="radio" name="payment" value="online" checked={payment === 'online'} onChange={() => setPayment('online')} /><span className="choice-icon"><ShieldCheck aria-hidden="true" /></span><span className="choice-copy"><strong>Онлайн карткою</strong><small>Захищена оплата після підтвердження</small></span><span className="choice-check"><Check aria-hidden="true" /></span></label></div></section>
+          </div>
+          <aside className="order-summary"><div className="summary-sticky"><span className="eyebrow">Підсумок</span><h2>Ваше замовлення</h2><div className="summary-lines"><div><span>Товари</span><strong>{formatPrice(subtotal)}</strong></div><div><span>Доставка</span><strong>За тарифами перевізника</strong></div></div><div className="summary-total"><span>Разом до сплати</span><strong>{formatPrice(subtotal)}</strong></div><button type="submit" className="button-primary order-submit">Підтвердити замовлення <ArrowRight aria-hidden="true" /></button><p className="summary-terms"><ShieldCheck aria-hidden="true" /> Натискаючи кнопку, ви погоджуєтесь із умовами оформлення замовлення.</p><div className="summary-assurance"><span><Truck aria-hidden="true" /> Доставка по Україні</span><span><ShieldCheck aria-hidden="true" /> Безпечний процес</span></div><Link href="/catalog" className="summary-back"><ArrowLeft aria-hidden="true" /> Повернутися до покупок</Link></div></aside>
+        </form>
+      )}
+      <p className="checkout-demo-note">Демонстраційна форма: дані не зберігаються, оплата та доставка не оформлюються.</p>
+    </main>
+  )
+}
