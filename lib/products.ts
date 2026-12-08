@@ -167,22 +167,12 @@ export const products: Product[] = [
   },
 ]
 
-export const categories = [
-  'Вітаміни та добавки',
-  'Ліки',
-  'Медична техніка',
-  'Жіноче здоров’я',
-  'Догляд',
-]
+export const categories = [...new Set(products.map((product) => product.category))]
 
 export function getProductBySlug(slug: string) {
   return products.find((product) => product.slug === slug)
 }
 
 export function formatPrice(price: number) {
-  return new Intl.NumberFormat('uk-UA', {
-    style: 'currency',
-    currency: 'UAH',
-    maximumFractionDigits: 0,
-  }).format(price)
+  return `${String(price).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ₴`
 }

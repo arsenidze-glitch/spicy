@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const { slug } = await params
   const product = getProductBySlug(slug)
   if (!product) return { title: 'Товар не знайдено | Spicy' }
-  return { title: `${product.name} | Spicy`, description: product.description }
+  return { title: product.name, description: product.description }
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {

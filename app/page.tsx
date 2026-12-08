@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, BadgeCheck, HeartPulse, PackageCheck, Pill, ShieldCheck, Sparkles, Stethoscope, Truck } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BadgeCheck, HeartPulse, PackageCheck, ShieldCheck, Sparkles, Stethoscope, Truck } from 'lucide-react'
 import { ProductCard } from '@/components/product-card'
 import { products } from '@/lib/products'
 
@@ -10,7 +10,7 @@ const categoryCards = [
   { title: 'Вітаміни та добавки', short: 'Підтримка на щодень', href: '/catalog?category=Вітаміни%20та%20добавки', icon: Sparkles, mark: '01' },
   { title: 'Медична техніка', short: 'Контроль здоров’я вдома', href: '/catalog?category=Медична%20техніка', icon: Stethoscope, mark: '02' },
   { title: 'Жіноче здоров’я', short: 'Делікатна турбота', href: '/catalog?category=Жіноче%20здоров’я', icon: HeartPulse, mark: '03' },
-  { title: 'Ліки та аптечка', short: 'Потрібне поруч', href: '/catalog?category=Ліки', icon: Pill, mark: '04' },
+  { title: 'Усі товари', short: 'Усе для вашої турботи', href: '/catalog', icon: PackageCheck, mark: '04' },
 ]
 
 export default function HomePage() {

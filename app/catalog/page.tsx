@@ -3,7 +3,7 @@ import { CatalogView } from '@/components/catalog-view'
 import { products } from '@/lib/products'
 
 export const metadata: Metadata = {
-  title: 'Каталог товарів | Spicy',
+  title: 'Каталог товарів',
   description: 'Знайдіть товари для здоров’я, догляду та дому в каталозі Spicy.',
 }
 
